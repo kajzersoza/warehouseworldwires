@@ -1265,6 +1265,13 @@ export default function App() {
         )}
       </main>
 
+      {/* Vékony alsó info sor / Footer */}
+      <footer className="mt-auto py-2.5 px-4 border-t border-[#DBD8D5]/70 bg-white/90 backdrop-blur-xs text-center">
+        <p className="text-xs text-stone-500 font-medium tracking-wide">
+          WORLD WIRES kft.&nbsp;&nbsp;&copy;&nbsp;{new Date().getFullYear()}
+        </p>
+      </footer>
+
       {/* Navigation Drawer */}
       <NavigationDrawer
         isOpen={isMenuOpen}

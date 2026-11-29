@@ -108,7 +108,7 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
         {/* Header */}
         <div className="p-5 border-b border-[#DBD8D5] flex items-center justify-between bg-[#3A5D6B] text-white">
           <div className="flex items-center gap-3">
-            <CompanyLogo size="sm" />
+            <CompanyLogo size="sm" className="bg-white/95 rounded-lg px-2 py-1 shadow-xs" />
             <div>
               <h2 className="text-xl font-bold leading-tight">World Wires kft.</h2>
               <div className="flex items-center gap-2 mt-0.5">
@@ -833,12 +833,15 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
             </button>
           )}
 
-          {/* Version / Vágópont info */}
-          <div className="pt-2.5 text-center">
+          {/* Version / Vágópont info & Copyright */}
+          <div className="pt-2.5 text-center space-y-1.5">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#DBD8D5]/30 text-stone-600 border border-[#DBD8D5]">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
               <span>Verzió 1.0 (Stabil Vágópont)</span>
             </span>
+            <p className="text-[11px] text-stone-500 font-medium tracking-wide">
+              WORLD WIRES kft. &copy; {new Date().getFullYear()}
+            </p>
           </div>
         </div>
       </div>

@@ -2,12 +2,16 @@ import React, { useState, useEffect, useRef } from 'react';
 import { UploadCloud, Image as ImageIcon, RotateCcw, X, Check, Edit3 } from 'lucide-react';
 
 const LOGO_STORAGE_KEY = 'raktar_company_logo_data';
-const DEFAULT_LOGO_URL = '/company-logo.svg';
+const DEFAULT_LOGO_URL = '/company-logo.png';
 
 export function getCompanyLogoUrl(): string {
   try {
     const saved = localStorage.getItem(LOGO_STORAGE_KEY);
     if (saved && saved.trim().length > 0) {
+      if (saved === '/company-logo.svg' || saved.includes('MECAL')) {
+        localStorage.removeItem(LOGO_STORAGE_KEY);
+        return DEFAULT_LOGO_URL;
+      }
       return saved;
     }
   } catch (err) {
@@ -43,7 +47,7 @@ interface CompanyLogoProps {
 export const CompanyLogo: React.FC<CompanyLogoProps> = ({
   className = '',
   size = 'md',
-  showUploadTrigger = true
+  showUploadTrigger = false
 }) => {
   const [logoUrl, setLogoUrl] = useState<string>(getCompanyLogoUrl());
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -57,16 +61,18 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({
   }, []);
 
   const sizeClasses = {
-    sm: 'w-8 h-8 rounded-lg',
-    md: 'w-11 h-11 rounded-xl',
-    lg: 'w-14 h-14 rounded-2xl',
-    xl: 'w-20 h-20 rounded-2xl'
+    sm: 'h-8 w-auto max-w-[70px]',
+    md: 'h-10 sm:h-11 w-auto max-w-[95px]',
+    lg: 'h-14 w-auto max-w-[130px]',
+    xl: 'h-20 w-auto max-w-[180px]'
   }[size];
 
   return (
     <>
       <div
-        className={`relative group inline-flex items-center justify-center shrink-0 cursor-pointer ${className}`}
+        className={`relative inline-flex items-center justify-center shrink-0 ${
+          showUploadTrigger ? 'cursor-pointer group' : ''
+        } ${className}`}
         onClick={(e) => {
           if (showUploadTrigger) {
             e.stopPropagation();
@@ -75,15 +81,13 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({
         }}
         title={showUploadTrigger ? "Céglogó megtekintése / feltöltése" : undefined}
       >
-        <div
-          className={`${sizeClasses} bg-white border border-stone-200 shadow-xs overflow-hidden flex items-center justify-center transition-all duration-200 group-hover:ring-2 group-hover:ring-[#79B6B8]`}
-        >
+        <div className={`${sizeClasses} flex items-center justify-center`}>
           <img
             src={logoUrl}
-            alt="Céglogó"
-            className="w-full h-full object-contain p-0.5"
+            alt="World Wires Céglogó"
+            className="w-full h-full object-contain"
             onError={(e) => {
-              // Fallback to default SVG if custom URL breaks
+              // Fallback to default PNG if custom URL breaks
               (e.target as HTMLImageElement).src = DEFAULT_LOGO_URL;
             }}
           />
@@ -199,7 +203,7 @@ export const LogoUploadModal: React.FC<LogoUploadModalProps> = ({
             <span className="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-2">
               Jelenlegi logó előnézete
             </span>
-            <div className="w-28 h-28 mx-auto rounded-2xl bg-[#F8F9FA] border-2 border-dashed border-[#DBD8D5] flex items-center justify-center overflow-hidden p-2 shadow-inner">
+            <div className="w-44 h-24 mx-auto rounded-xl bg-[#F8F9FA] border border-[#DBD8D5] flex items-center justify-center overflow-hidden p-2 shadow-inner">
               <img
                 src={preview}
                 alt="Logó előnézet"
@@ -269,7 +273,7 @@ export const LogoUploadModal: React.FC<LogoUploadModalProps> = ({
               type="button"
               onClick={handleReset}
               className="flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-gray-600 hover:text-[#211E1B] bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors cursor-pointer"
-              title="Visszaállítás az eredeti Mecal logóra"
+              title="Visszaállítás az eredeti World Wires logóra"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Alapértelmezett logó</span>
